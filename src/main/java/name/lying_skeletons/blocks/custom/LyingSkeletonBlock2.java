@@ -20,9 +20,16 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldAccess;
 import org.jetbrains.annotations.Nullable;
+import com.mojang.serialization.MapCodec;
 
 public class LyingSkeletonBlock2 extends HorizontalFacingBlock implements Waterloggable {
 
+    public static final MapCodec<LyingSkeletonBlock2> CODEC = createCodec(LyingSkeletonBlock2::new);
+
+    @Override
+    protected MapCodec<? extends LyingSkeletonBlock2> getCodec() {
+        return CODEC;
+    }
     public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
 
@@ -33,11 +40,20 @@ public class LyingSkeletonBlock2 extends HorizontalFacingBlock implements Waterl
     }
 
     @Override
-    public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
-        super.onBreak(world, pos, state, player);
-        for (int i = 0; i < (int )(Math.random() * 5 + 3); i++) {
-            world.spawnEntity(new ItemEntity(world, pos.getX() + 0.5f,pos.getY() + 0f, pos.getZ() + 0.5f, Items.BONE.getDefaultStack()));
+    public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+        BlockState result = super.onBreak(world, pos, state, player);
+
+        for (int i = 0; i < (int) (Math.random() * 5 + 3); i++) {
+            world.spawnEntity(new ItemEntity(
+                    world,
+                    pos.getX() + 0.5f,
+                    pos.getY() + 0f,
+                    pos.getZ() + 0.5f,
+                    Items.BONE.getDefaultStack()
+            ));
         }
+
+        return result;
     }
 
     private static VoxelShape SHAPE = Block.createCuboidShape(4, 0, 4, 18, 3, 12);

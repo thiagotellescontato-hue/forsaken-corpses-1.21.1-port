@@ -1,4 +1,4 @@
-You can distribute "Forsaken Corpses" in a CurseForge or Modrinth modpack as long you don't use the mod 
+fgYou can distribute "Forsaken Corpses" in a CurseForge or Modrinth modpack as long you don't use the mod 
 for commercial purposes, provide credit and you don't modify the mod outside the configuration files.
 
 The only entity allowed to distribute the mod is BaconDragon_ (the mod author), redistribution of the mod 
